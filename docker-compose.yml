@@ -1,0 +1,25 @@
+services:
+  lab:
+    build: .
+    container_name: rocm-lab
+
+    devices:
+      - /dev/kfd:/dev/kfd
+      - /dev/dri:/dev/dri
+
+    security_opt:
+      - seccomp=unconfined
+    group_add:
+      - video
+
+    environment:
+      - HSA_OVERRIDE_GFX_VERSION=10.3.0
+
+    volumes:
+      - .:/workspace
+
+    ports:
+      - "8888:8888"
+
+    shm_size: '8gb'
+    restart: unless-stopped
