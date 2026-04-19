@@ -3,6 +3,10 @@ services:
     build: .
     container_name: rocm-lab
 
+   
+    tty: true
+    
+
     devices:
       - /dev/kfd:/dev/kfd
       - /dev/dri:/dev/dri
@@ -17,9 +21,5 @@ services:
 
     volumes:
       - .:/workspace
-
-    ports:
-      - "8888:8888"
-
     shm_size: '8gb'
     restart: unless-stopped
